@@ -1,15 +1,41 @@
 import os
 
 CARPETA = 'contactos/'
+EXTENSION = '.txt'
 
 def app():
     crear_directorio()
     mostrar_menu()
 
-preguntar = True
-while preguntar:
-    opcion = input('seleccione una opcion: \r\n')
-    opcion = int(opcion)
+    preguntar = True
+    while preguntar:
+        opcion = input('seleccione una opcion: \r\n')
+        opcion = int(opcion)
+
+        if opcion == 1:
+            agregar_contacto()
+            preguntar = False
+        elif opcion == 2:
+            print('Editar Contacto')
+            preguntar = False
+        elif opcion == 3:
+            print('Ver Contactos')
+            preguntar = False 
+        elif opcion == 4:
+            print('Buscar Contacto')
+            preguntar = False 
+        elif opcion == 5:
+            print('Eliminar Contacto')
+            preguntar = False  
+        else:
+            print('Opcion no valida, intente de nuevo')
+
+def agregar_contacto():
+    print('Escribe los datos para agregar el nuevo contacto')
+    nombre_contacto = input('Nombre del contacto:\r\n')
+
+    with open(CARPETA + nombre_contacto + EXTENSION, 'w') as archivo:
+        archivo.write('Nombre: ' + nombre_contacto + '\r\n') 
 
 def mostrar_menu():
     print('Seleccione del Menu lo que desea hacer:')
